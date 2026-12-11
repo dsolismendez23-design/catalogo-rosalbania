@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '25 */4 * * *'  # cada 4 horas (6:25, 10:25 a. m., 2:25 p. m.… hora de Costa Rica); si una corrida falla, la siguiente lo corrige
+    - cron: '25 * * * *'  # cada hora, al minuto 25; si una corrida falla, la siguiente lo corrige
   workflow_dispatch:        # botón "Run workflow" para actualizar al momento
 
 permissions:

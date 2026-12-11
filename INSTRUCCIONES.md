@@ -15,4 +15,4 @@ Dirección: https://dsolismendez23-design.github.io/catalogo-rosalbania/
 ## Uso
 Bienvenida → Ver catálogo → **+ Agregar** en cada diseño → **Revisar lista** (cambiar cantidad, eliminar, agregar más) → **Enviar pedido** → Excel con imagen y código por WhatsApp.
 
-El catálogo se actualiza solo cada 4 horas desde el Drive (.github/workflows/publicar.yml).
+El catálogo se actualiza solo cada hora desde el Drive (.github/workflows/publicar.yml).
