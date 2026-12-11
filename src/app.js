@@ -427,7 +427,7 @@ function mostrarListo(p, archivo) {
     // Chrome en Android no deja compartir archivos Excel: se descarga y se abre WhatsApp para adjuntarlo
     $('#listoTexto').textContent = 'Este celular no deja pasar el Excel directo a WhatsApp, pero se envía en dos toques:';
     $('#listoPasos').innerHTML = `
-      <li>Presione <b>Descargar y abrir WhatsApp</b>: el archivo queda en <b>Descargas</b> y se abre WhatsApp con el resumen.</li>
+      <li>Presione <b>Descargar y abrir WhatsApp</b>: el archivo queda en <b>Descargas</b> y se abre WhatsApp.</li>
       <li>Elija el chat. Toque el clip <b>📎</b> → <b>Documento</b> y escoja <b>${esc(archivo.name)}</b>.</li>
       <li>Presione <b>Enviar</b>.</li>`;
     $('#listoPasos').classList.remove('oculto');

@@ -52,7 +52,8 @@
       if (!actual) return { via: 'falta' };
       if (navigator.canShare && navigator.canShare({ files: [actual.archivo] })) {
         try {
-          await navigator.share({ files: [actual.archivo], title: actual.archivo.name, text: actual.texto });
+          // Solo el archivo: sin texto de detalle debajo (pedido de Diana)
+          await navigator.share({ files: [actual.archivo] });
           return { via: 'compartido' };
         } catch (e) {
           if (e.name === 'AbortError') return { via: 'cancelado' };
@@ -61,7 +62,7 @@
       }
       descargar(actual.archivo);
       const numeroWA = String(leerConfig().whatsapp || '').replace(/\D/g, '');
-      window.open(`https://wa.me/${numeroWA}?text=${encodeURIComponent(actual.texto)}`, '_blank');
+      window.open(`https://wa.me/${numeroWA}?text=${encodeURIComponent(actual.archivo.name)}`, '_blank');
       return { via: 'descargado' };
     },
     descargarArchivo: () => { if (actual) descargar(actual.archivo); },
