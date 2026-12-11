@@ -333,3 +333,11 @@ body.en-lista .barra, body.en-lista main { visibility: hidden; }
 @media (max-width: 760px) {
   .res-cab { top: -10px; margin: -10px -10px 10px; padding: 10px 10px 8px; }
 }
+
+/* Flecha para volver al tema anterior */
+.atras { padding: 7px 14px; font-weight: 700; border-radius: 18px; flex: none; }
+@media (max-width: 760px) {
+  .res-cab { row-gap: 6px; }
+  #migas { flex: 1 1 100%; order: 3; font-size: 15px; line-height: 1.35; }
+  #conteo { order: 4; }
+}

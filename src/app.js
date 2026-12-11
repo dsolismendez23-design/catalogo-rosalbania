@@ -220,6 +220,7 @@ function buscar() {
 $('#vacio').addEventListener('click', (e) => { if (e.target.closest('[data-todos]')) elegirTema([]); });
 
 function pintarMigas(q) {
+  $('#btnAtras').classList.toggle('oculto', !filtroRuta.length);
   const partes = ['Todos', ...filtroRuta];
   $('#migas').innerHTML = partes.map((p, i) => `<span data-nivel="${i}">${esc(p)}</span>`).join('<i>›</i>');
   const nCat = $('#categorias').children.length;
@@ -236,6 +237,8 @@ $('#categorias').addEventListener('click', (e) => {
   const c = e.target.closest('[data-cat]');
   if (c) elegirTema([...filtroRuta, c.dataset.cat]);
 });
+// Flecha para volver al tema anterior (un nivel arriba)
+$('#btnAtras').onclick = () => elegirTema(filtroRuta.slice(0, -1));
 $('#migas').addEventListener('click', (e) => {
   const s = e.target.closest('[data-nivel]');
   if (s) elegirTema(filtroRuta.slice(0, +s.dataset.nivel));
