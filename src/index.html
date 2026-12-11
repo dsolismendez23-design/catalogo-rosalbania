@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7b3fa0">
+  <title>Catálogo Rosalbania</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="en-inicio">
+  <!-- PANTALLA DE INICIO -->
+  <section id="inicio" class="inicio">
+    <div class="inicio-caja">
+      <div class="logo grande-logo">S</div>
+      <h1>BIENVENIDA<br>ROSALBANIA</h1>
+      <p id="inicioInfo">Catálogo de diseños de sublimación</p>
+      <button id="btnEntrar" class="pri grande">Ver catálogo</button>
+      <button id="btnInicioLista" class="sec grande oculto">Revisar lista (0)</button>
+    </div>
+  </section>
+
+  <header class="barra">
+    <div class="marca">
+      <div class="logo" id="btnLogo" title="Inicio">S</div>
+      <div class="marca-txt"><b>Catálogo Rosalbania</b><small id="estadoCatalogo">Cargando…</small></div>
+      <button id="btnSync" class="btn-sync" title="Buscar diseños nuevos" aria-label="Buscar diseños nuevos">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>
+        <i class="punto oculto"></i>
+      </button>
+    </div>
+    <div class="buscador">
+      <input id="buscar" type="search" placeholder="Buscar código o tema (ej. 5050, navidad)…" autocomplete="off">
+    </div>
+  </header>
+
+  <main>
+    <!-- CATÁLOGO -->
+    <section id="vista-catalogo" class="vista activa">
+      <aside class="temas">
+        <div class="temas-tit">Temas <button class="cerrar-panel movil-solo" data-cerrar-panel>×</button></div>
+        <div id="arbol"></div>
+      </aside>
+
+      <div class="resultados">
+        <div class="res-cab">
+          <button id="btnTemas" class="sec movil-solo">☰ Temas</button>
+          <div id="migas"></div>
+          <div id="conteo"></div>
+        </div>
+        <div id="categorias" class="categorias oculto"></div>
+        <div id="grilla" class="grilla"></div>
+        <div id="centinela"></div>
+        <div id="vacio" class="vacio oculto"></div>
+      </div>
+      <div id="velo" class="velo" data-cerrar-panel></div>
+      <button id="btnRevisar" class="pri flotante">Revisar lista (0)</button>
+    </section>
+  </main>
+
+  <!-- REVISAR LISTA -->
+  <section id="lista" class="lista-pantalla oculto">
+    <div class="lista-cab">
+      <h2>Mi lista de diseños</h2>
+      <span id="listaConteo" class="suave">Sin diseños</span>
+    </div>
+    <ul id="listaItems" class="ped-lista lista-items"></ul>
+    <label class="lista-notas">Notas (opcional)
+      <textarea id="listaNotas" rows="2" placeholder="Algo que quiera aclarar del pedido"></textarea>
+    </label>
+    <div class="lista-pie">
+      <button id="listaAgregar" class="sec ancho">+ Agregar más diseños</button>
+      <div class="fila-botones">
+        <button id="listaRegresar" class="sec grande-b">‹ Regresar</button>
+        <button id="listaEnviar" class="pri grande-b">Enviar pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vista ampliada -->
+  <div id="visor" class="modal oculto">
+    <div class="visor-caja">
+      <button class="cerrar" data-cerrar>×</button>
+      <div class="visor-img"><img id="visorImg" alt=""></div>
+      <div class="visor-pie">
+        <div><div id="visorCodigo" class="v-cod"></div><div id="visorRuta" class="v-ruta"></div></div>
+        <div class="fila-botones">
+          <button id="visorAnt" class="sec">‹</button>
+          <button id="visorSig" class="sec">›</button>
+          <button id="visorAgregar" class="pri">Agregar a la lista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pedido listo -->
+  <div id="listo" class="modal oculto">
+    <div class="dialogo">
+      <h3>✔ Pedido <span id="listoNum"></span> listo</h3>
+      <p id="listoTexto"></p>
+      <div class="pdf-arrastre">
+        <div class="doc-ico xlsx">XLS</div>
+        <div><b id="listoArchivo"></b><small id="listoResumen"></small></div>
+      </div>
+      <ol class="pasos oculto" id="listoPasos"></ol>
+      <div class="fila-botones">
+        <button id="listoCompartir" class="pri grande">Enviar por WhatsApp</button>
+        <button id="listoDescargar" class="sec">Descargar Excel</button>
+        <button data-cerrar class="sec">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avisos y preguntas -->
+  <div id="aviso" class="modal oculto">
+    <div class="dialogo chico">
+      <p id="avisoTexto"></p>
+      <div class="fila-botones derecha">
+        <button id="avisoNo" class="sec">Cancelar</button>
+        <button id="avisoSi" class="pri">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="espera" class="modal oculto"><div class="dialogo chico centro"><div class="giro"></div><p id="esperaTexto">Generando el Excel…</p></div></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="vendor/exceljs.min.js"></script>
+  <script src="documentos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

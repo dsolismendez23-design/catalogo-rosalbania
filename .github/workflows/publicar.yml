@@ -1,0 +1,77 @@
+# Publica el catálogo de ROSALBANIA en GitHub Pages y lo actualiza todos los días con lo que haya en Google Drive.
+name: Publicar catálogo Rosalbania
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '25 */4 * * *'  # cada 4 horas (6:25, 10:25 a. m., 2:25 p. m.… hora de Costa Rica); si una corrida falla, la siguiente lo corrige
+  workflow_dispatch:        # botón "Run workflow" para actualizar al momento
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Leer Google Drive y armar la página
+        run: node movil.js --drive --web publicar --lista datos/codigos.tsv
+
+      # Guarda la lista de códigos solo si cambió. GitHub apaga las tareas diarias de un repositorio
+      # sin cambios por 60 días, así que si pasan 45 días sin cambios se deja una marca para mantenerla viva.
+      - name: Guardar lista de códigos
+        run: |
+          git config user.name "Catálogo automático"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/codigos.tsv
+          if ! git diff --cached --quiet; then
+            git commit -m "Catálogo actualizado desde Google Drive"
+            git pull --rebase -q && git push
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $((45*24*3600)) ]; then
+            git commit --allow-empty -m "Revisión del catálogo sin cambios"
+            git pull --rebase -q && git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publicar
+
+      # GitHub a veces falla aquí ("Fetching artifact metadata failed"): se reintenta 2 veces antes de darse por vencido
+      - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar antes de reintentar
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar antes del último intento
+        if: steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 120
+
+      - id: deploy3
+        if: steps.deploy.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v4

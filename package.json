@@ -1,0 +1,14 @@
+{
+  "name": "catalogo-rosalbania",
+  "version": "1.0.0",
+  "description": "Catálogo de diseños de sublimación para los pedidos de Rosalbania (celular)",
+  "author": "Diana",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "movil": "node movil.js"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0"
+  }
+}
