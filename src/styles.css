@@ -327,3 +327,9 @@ body.en-lista .barra, body.en-lista main { visibility: hidden; }
 
 /* El aviso queda encima del botón flotante */
 .toast { bottom: 84px; }
+
+/* La ruta del tema (Todos › ANIMADOS › BRUSH) queda fija arriba al deslizar */
+.res-cab { position: sticky; top: -14px; z-index: 5; background: var(--fondo); margin: -14px -18px 12px; padding: 14px 18px 10px; border-bottom: 1px solid var(--borde); }
+@media (max-width: 760px) {
+  .res-cab { top: -10px; margin: -10px -10px 10px; padding: 10px 10px 8px; }
+}
