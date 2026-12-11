@@ -341,3 +341,6 @@ body.en-lista .barra, body.en-lista main { visibility: hidden; }
   #migas { flex: 1 1 100%; order: 3; font-size: 15px; line-height: 1.35; }
   #conteo { order: 4; }
 }
+
+/* Visor de un diseño: botón "‹ Atrás" en lugar de la × */
+.cerrar.visor-atras { left: 10px; right: auto; top: 10px; font-size: 15px; font-weight: 700; padding: 8px 16px; border-radius: 20px; background: var(--pri); color: #fff; box-shadow: 0 3px 10px rgba(60, 30, 90, .3); }
